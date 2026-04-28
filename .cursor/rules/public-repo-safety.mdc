@@ -1,0 +1,24 @@
+---
+description: Public repository safety — no data or model binaries in commits
+alwaysApply: true
+---
+
+# Public repository safety
+
+## Hard rules
+
+- Never commit data files, downloaded corpora, exports, or model checkpoints (weights, ONNX, pickled estimators, etc.).
+- Allowed by default: Jupyter notebooks (`.ipynb`), small evaluation scripts such as `evaluate_model.py`, documentation and evaluation write-ups in Markdown, `.gitignore`, and agent rules/skills that reinforce this policy.
+- Before any commit, review **staged** paths against the denylist below (same patterns as `.gitignore`).
+
+## Denylist (if staged, unstage and abort)
+
+- Extensions: `*.csv`, `*.zip`, `*.gz`, `*.7z`, `*.parquet`, `*.feather`, `*.pkl`, `*.joblib`, `*.onnx`, `*.pt`, `*.h5`, `*.db`, `*.sqlite`
+- Secrets: `.env`, `*.key`, `*.pem`, `*.secrets*`
+- Directories: `data/`, `datasets/`, `raw/`, `exports/`, `venv/`, `.venv/`, `__pycache__/`
+
+## Workflow
+
+1. Run `git status` and inspect staged files.
+2. If anything matches the denylist, run `git restore --staged <path>` for those paths and **stop**; do not complete the commit until only allowlisted artifacts remain.
+3. Prefer explicit `git add <path>` over `git add .` for this repository.

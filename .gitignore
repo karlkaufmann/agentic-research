@@ -1,0 +1,41 @@
+# Secrets and local env
+.env
+*.key
+*.pem
+*.secrets*
+setup_log.txt
+
+# Python / tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Data and archives (never publish)
+*.csv
+*.zip
+*.gz
+*.7z
+*.parquet
+*.feather
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.h5
+*.db
+*.sqlite
+data/
+datasets/
+raw/
+exports/
+data/papers/
+results/
+
+# IDE
+.vscode/

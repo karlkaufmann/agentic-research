@@ -1,0 +1,10 @@
+---
+description: Commit message hygiene — short messages, no secrets in messages or diffs
+alwaysApply: true
+---
+
+# Commit style
+
+- Use short, factual commit messages in imperative mood (e.g. `chore: tighten public gitignore`).
+- Do not paste API keys, tokens, passwords, private URLs, or personal identifiers into commit messages or code comments intended for the remote.
+- If a secret was ever staged, rotate the credential and rewrite history locally before pushing; never push known leaked secrets.

@@ -1,0 +1,50 @@
+---
+description: Cyklický výzkum přes NotebookLM (magisterský průvodce) → výstupní Jupyter notebook
+globs: "**/*.ipynb,**/nlm_bridge.py,**/notebook_setup.py,**/docs/notebooklm*.md"
+alwaysApply: false
+---
+
+# NotebookLM výzkum — pravidla pro agenta (magisterský průvodce)
+
+## Zdroj pravdy
+
+- Celý průvodce (fáze 0–7, prompty, follow-up tabulky): **`docs/notebooklm-pruvodce-magisterske.md`**
+- Odkaz na původní sdílení: [share-md view](https://share-md.com/view?id=786f7a03-63bd-4f30-9265-90220007e470)
+
+## Klíčové principy (nezpochybňovat)
+
+1. **NotebookLM nehledá nové zdroje** — pracuje jen s nahranými soubory. **Fáze 5** (Scopus, WoS, Google Scholar, Connected Papers) je **mimo** NotebookLM; agent má uživatele vést k externí rešerši a pak **Fázi 6** (nahrát nové PDF → zpět do cyklu).
+2. **Iterace:** po každém cyklu se vrací k **formulaci výzkumné otázky** (★).
+3. **Ověřování:** každé tvrzení má mít oporu v nahraných zdrojích; jinak explicitně „není podloženo". Agent připomene uživateli **klikání na citace** v LM.
+4. **Výstupy Fáze 7** jsou **drafty** — nepředávat jako finální odevzdání; vždy přepis vlastními slovy a kontrola originálu.
+
+## Mapování na výstupní Jupyter notebook
+
+Když uživatel chce „výzkumný notebook" nebo výstup z NotebookLM v tomto repu, struktura má odpovídat **Fázi 7** a cyklu výše:
+
+| Sekce notebooku | Odpovídá | Obsah |
+|-------------------|----------|--------|
+| Metadata | Fáze 0–1 | `notebook_id`, URL NotebookLM, název sešitu podle otázky (ne „články březen") |
+| Systémová role / poznámka | Fáze 0 | Zda uživatel vložil základní nebo rozšířené **Notebook instructions** (viz dokument) |
+| Výzkumná otázka | ★ | Aktuální formulace + iterace (který cyklus) |
+| Orientace a syntéza | Fáze 2 + 6.2 | Tematická mapa, rozpory, glosář — zkráceně nebo z `notebook_query` |
+| Hloubka | Fáze 3 | Argumenty, metody, kvalita důkazů — výňatky s citacemi |
+| Mezery a strategie | Fáze 4 | Mezery, klíčová slova pro DB — pokud uživatel doplnil mimo LM |
+| Externí rešerše | Fáze 5 | Tabulka: databáze, dotaz, nalezené zdroje (ručně; LM to nesplní) |
+| Strukturovaný přehled literatury | **7.1** | Hlavní textový blok |
+| Metodologická tabulka | **7.2** | `pandas.DataFrame` + případně graf |
+| Pojmový aparát | **7.3** | Text nebo schema |
+| Anotovaná bibliografie | **7.4** | Tabulka / seznam |
+| Data a grafy | — | Čísla extrahovaná z odpovědí LM nebo z článků; **Plotly** přes `show_plotly` z `notebook_setup` |
+
+## Technické (projekt agentic-research)
+
+- Kernel: **`${workspaceFolder}/.venv/bin/python`** · kořen: **`notebook_setup.PROJECT_ROOT`** (ne `cwd`).
+- NotebookLM API: MCP `notebooklm-mcp` nebo CLI `nlm` (`nlm login`). Python: **`nlm_bridge.notebook_query_json`**.
+- Šablona: **`research_pipeline.ipynb`**.
+
+## Chování v chatu Cursoru
+
+- Navrhuj **konkrétní prompty** z průvodce (2.1–2.3, ★.1–★.7, 3.x, 4.x, 6.x, 7.1–7.4) podle fáze, ve které je uživatel.
+- Při „další články" explicitně řekni: **Fáze 5 je mimo NotebookLM** — databáze + stažení PDF + **Fáze 6** nahrání.
+- Po dotazu do LM ulož výsledek do projektu: aktualizovat **`research_pipeline.ipynb`** nebo nový soubor `research_<tema_short>.ipynb` se stejnou strukturou.
